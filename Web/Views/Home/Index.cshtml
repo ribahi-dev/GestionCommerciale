@@ -1,8 +1,29 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    int a = 6;
+    string Nom = "Said";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@for (int i = 0; i < a; i++)
+{
+    <div style="padding: 16px 20px;
+                background-color: #f1f5f9;
+                border-left: 4px solid #2563eb;
+                border-radius: 8px;
+                color: #1e293b;
+                font-size: 20px;
+                margin: 0 0 10px;">
+        Bienvenue <strong>@Nom</strong> — AI GP @a
+    </div>
+}
+
+<a asp-controller="Chat"
+   asp-action="Index"
+   style="display: inline-block;
+          padding: 12px 20px;
+          background-color: #2563eb;
+          color: white;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: 600;">
+    Chat
+</a>

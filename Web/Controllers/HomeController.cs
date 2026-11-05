@@ -6,10 +6,9 @@ namespace Web.Controllers
 {
     public class HomeController : Controller
     {
-        public String  Index()
+        public IActionResult Index()
         {
-            string message = "Hello, World!";
-            return message;
+            return View();
         }
 
         public IActionResult Privacy()
