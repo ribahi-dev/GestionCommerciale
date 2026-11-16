@@ -8,8 +8,10 @@ namespace Web.Controllers
     {
         public IActionResult Index()
         {
-    
-            return View();
+            HomewIndexViewModel model = new HomewIndexViewModel();
+            model.Nom = "WAHID";
+            model.Prenom = "Said";
+            return View(model);
         }
 
         public IActionResult Privacy()
