@@ -161,7 +161,7 @@
     <h2>Connexion</h2>
     <p class="sub">Accédez à votre espace de travail sécurisé.</p>
 
-    <form id="login-form" asp-action="index" asp-controller="home" novalidate>
+    <form id="login-form" method="post" asp-action="Index" asp-controller="Home" novalidate>
       <div class="field">
         <label for="email">Adresse e-mail professionnelle</label>
         <div class="input-wrap">
@@ -237,6 +237,8 @@
 
     submit.disabled = true;
     submit.textContent = 'Connexion en cours…';
+    form.submit();
+  });
 
   //   try {
   //     // TODO: remplacer par l'appel à votre API d'authentification
