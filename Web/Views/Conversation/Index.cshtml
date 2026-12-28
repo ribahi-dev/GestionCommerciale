@@ -1,0 +1,69 @@
+@model Web.Models.ConversationViewModel
+
+@{
+    ViewData["Title"] = "Conversations";
+}
+
+<h1>Conversations</h1>
+
+@if (TempData["Erreur"] is string erreur)
+{
+    <div class="alert alert-danger" role="alert">@erreur</div>
+}
+
+<form asp-controller="Conversation" asp-action="CreerChat" method="post" class="mb-4">
+    <label for="titre" class="form-label">Nouvelle discussion</label>
+    <div class="input-group">
+        <input id="titre" name="titre" class="form-control" maxlength="300" required placeholder="Titre de la discussion" />
+        <button type="submit" class="btn btn-primary">Créer</button>
+    </div>
+</form>
+
+<div class="row">
+    <nav class="col-md-4 mb-3" aria-label="Discussions">
+        <div class="list-group">
+            @foreach (var chat in Model.Chats)
+            {
+                <a asp-controller="Conversation" asp-action="Index" asp-route-chatId="@chat.Id"
+                   class="list-group-item list-group-item-action @(chat.Id == Model.ChatId ? "active" : "")">
+                    @chat.Titre
+                </a>
+            }
+        </div>
+    </nav>
+    <section class="col-md-8">
+        @if (Model.ChatId is int chatId)
+        {
+            @if (Model.Messages.Count == 0)
+            {
+                <p>Aucun message pour cette discussion.</p>
+            }
+            else
+            {
+                <div class="mb-4">
+                    @foreach (var message in Model.Messages)
+                    {
+                        <div class="card mb-2">
+                            <div class="card-body">
+                                <strong>@message.User.FirstName @message.User.LastName</strong>
+                                <small class="text-muted">@message.DateCreation.ToString("g") UTC</small>
+                                <p class="mb-0">@message.Contenu</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <form asp-controller="Conversation" asp-action="Envoyer" method="post">
+                <input type="hidden" name="chatId" value="@chatId" />
+                <label for="contenu" class="form-label">Votre message</label>
+                <textarea id="contenu" name="contenu" class="form-control mb-2" maxlength="2000" required></textarea>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+        }
+        else
+        {
+            <p>Créez une discussion pour commencer.</p>
+        }
+    </section>
+</div>

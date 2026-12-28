@@ -11,6 +11,7 @@ namespace Web.Data
 
         public DbSet<Web.Entities.User> Users { get; set; }
         public DbSet<Web.Entities.Chat> Chat { get; set; }
+        public DbSet<Web.Entities.Conversation> Conversations { get; set; }
 
     }
 }

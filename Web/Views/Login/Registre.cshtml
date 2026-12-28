@@ -4,14 +4,14 @@
                    as List<string>;
 
 }
-<p>@ViewBag.User : @ViewBag.Age</p>
+
 
 
 
 <h1>@ViewData["Titre"] </h1>
 
 
-<form asp-action="Register" method="post">
+<form asp-action="Registre" asp-controller="Login" method="post">
     <div asp-validation-summary="ModelOnly"></div>
 
     <label asp-for="FullName"></label>
@@ -23,12 +23,16 @@
     <span asp-validation-for="Email"></span>
 
 
-        <ul>
-            @foreach (var p in liste)
-            {
-                <li>@p</li>
-            }
-        </ul>
+    <label asp-for="Password"></label>
+    <input asp-for="Password" class="form-control" />
+    <span asp-validation-for="Password"></span>
+
+
+    <label asp-for="ConfirmPassword"></label>
+    <input asp-for="ConfirmPassword" class="form-control" />
+    <span asp-validation-for="ConfirmPassword"></span>
+
+        
   
 
     <!-- idem : Password et ConfirmPassword -->
