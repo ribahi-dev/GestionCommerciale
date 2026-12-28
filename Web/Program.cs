@@ -5,9 +5,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<MyDbContext>(options =>
-    options.UseSqlServer(builder.Configuration
-        .GetConnectionString("MyConnection")));
+var a = builder.Configuration
+        .GetConnectionString("MyConnection");
+
+builder.Services.AddDbContext<MyDbContext>(o =>
+    o.UseSqlServer(a));
 
 
 var app = builder.Build();

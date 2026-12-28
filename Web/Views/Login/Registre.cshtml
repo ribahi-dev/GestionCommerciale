@@ -1,0 +1,36 @@
+﻿@model RegisterViewModel
+@{
+    var liste = ViewData["Profil"]
+                   as List<string>;
+
+}
+<p>@ViewBag.User : @ViewBag.Age</p>
+
+
+
+<h1>@ViewData["Titre"] </h1>
+
+
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <label asp-for="FullName"></label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName"></span>
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email"></span>
+
+
+        <ul>
+            @foreach (var p in liste)
+            {
+                <li>@p</li>
+            }
+        </ul>
+  
+
+    <!-- idem : Password et ConfirmPassword -->
+    <button type="submit">S'inscrire</button>
+</form>
